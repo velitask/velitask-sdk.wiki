@@ -1,31 +1,30 @@
-[Русский](Home_ru)
+# Velitask SDK — документация для разработчиков
 
-# Velitask SDK Wiki
+Документация по разработке плагинов для [Velitask](https://velitask.com) — инструмента синхронизации видео и телеметрии.
 
-Documentation hub for [Velitask SDK](https://github.com/velitask/velitask-sdk) — the public SDK for developing plugins for [Velitask](https://velitask.com), the video & telemetry synchronization tool.
+Этот раздел — общая инструкция: как с нуля собрать свой плагин и увидеть собственный индикатор на канвасе Velitask. Подробный справочник по API — в JavaDoc и в документации эталонных плагинов (ссылки в конце курса).
 
-## Where to start
+## Документация (RU)
 
-- **[Quick Start](Quick-Start)** — install the SDK and build your first plugin in 10 minutes.
-- **[Plugin Architecture](Plugin-Architecture)** — how plugins are loaded, the lifecycle hooks, the property framework, the reload model.
+1. [Введение](RU-01-introduction) — что такое плагин и индикатор, где что лежит, что мы соберём.
+2. [Что понадобится](RU-02-prerequisites) — JDK, Gradle, IDE, Velitask Desktop, эталонный проект.
+3. [Сборка и подключение SDK](RU-03-build-and-connect) — JitPack, `compileOnly`, манифест, сборка JAR.
+4. [Установка и запуск](RU-04-install-and-run) — папки плагинов, панель «Индикаторы», вывод индикатора на канвас.
+5. [Цикл разработки](RU-05-dev-loop) — горячая перезагрузка через Dev API.
+6. [Что дальше](RU-06-next-steps) — где брать детали API и примеры.
 
-## API reference
+## Documentation (EN)
 
-The SDK API is documented through JavaDoc on the source. Once a release is published to JitPack, the JavaDoc HTML is browsable at `https://javadoc.jitpack.io/com/github/velitask/velitask-sdk/<version>/javadoc/`.
+1. [Introduction](EN-01-introduction) — what a plugin and an indicator are, where things live, what we'll build.
+2. [Prerequisites](EN-02-prerequisites) — JDK, Gradle, IDE, Velitask Desktop, the reference project.
+3. [Build and connect the SDK](EN-03-build-and-connect) — JitPack, `compileOnly`, the manifest, building the JAR.
+4. [Install and run](EN-04-install-and-run) — plugin folders, the Indicators panel, putting the indicator on the canvas.
+5. [Development loop](EN-05-dev-loop) — hot reload via the Dev API.
+6. [Next steps](EN-06-next-steps) — where to find API details and examples.
 
-In the IDE, hover or `Ctrl+Q` on any SDK class — JavaDoc is the canonical contract for every public and protected member.
+## Справочные ссылки
 
-## Reference plugins
-
-- **[`plugin-example`](https://github.com/velitask/plugin-example)** — minimal working plugin, the recommended starting point for a fork.
-- **[`plugin-official`](https://github.com/velitask/plugin-official)** — the production plugin shipped with Velitask Desktop (speedometer, distance, slope chart, geo map, etc.). Read it as the canonical reference for non-trivial indicators.
-
-## Reference
-
-- [Releases](https://github.com/velitask/velitask-sdk/releases) — published versions of the SDK jar.
-- [Issues](https://github.com/velitask/velitask-sdk/issues) — bug reports and feature requests.
-
-## Contributing to documentation
-
-This wiki is open for contributions. Pages are written in Markdown.
-Please follow the bilingual convention: each page exists in two versions, e.g. `Home.md` (English) and `Home_ru.md` (Russian), with a language link at the top of each page.
+- [velitask-sdk на GitHub](https://github.com/velitask/velitask-sdk) — публичный SDK.
+- [plugin-example](https://github.com/velitask/plugin-example) — минимальный эталонный плагин для форка.
+- [plugin-official](https://github.com/velitask/plugin-official) — production-плагин, поставляемый с Velitask Desktop.
+- [Releases](https://github.com/velitask/velitask-sdk/releases) · [Issues](https://github.com/velitask/velitask-sdk/issues)

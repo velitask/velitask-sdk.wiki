@@ -1,0 +1,52 @@
+[Русский](RU-01-introduction)
+
+# Introduction
+
+This guide takes you from an empty project to your own indicator showing up on the Velitask canvas. It is deliberately practical: what to get, what to install, what to connect, what to build, and where to click. The exact contract of the SDK classes is not covered here — for that there is JavaDoc and the reference-plugin documentation (see [Next steps](EN-06-next-steps)).
+
+Velitask is deliberately open — to give developers maximum freedom. All project data is stored in a local SQLite database, and the plugin works with it directly: it reads source and sensor data, and it can create its own tables to store its own analytics.
+
+> ### 🔓 The source code of all official plugins is open
+>
+> The code of [plugin-official](https://github.com/velitask/plugin-official) — every plugin shipped with Velitask — is fully open. You can:
+>
+> - study it and use it as a basis for your own indicators;
+> - copy and modify it however you like, for your own needs;
+> - extend and evolve the existing indicators;
+> - send improvements via pull request — they are welcome.
+>
+> Don't start from scratch: fork a working plugin and reshape it for yourself.
+>
+> **Your fork replaces the official plugin.** A plugin is identified by its ID (UID). If your build keeps the same UID as a built-in plugin, Velitask loads only one of them — the one built more recently. You don't need to bump the version: just rebuild your fork, and the system picks up your fresh JAR by file date instead of the built-in one.
+
+## Plugin and indicator
+
+A **plugin** is a JAR file that adds one or more indicators to Velitask Desktop. Velitask finds plugins in configured folders, loads them at startup, and can reload them on the fly during development.
+
+An **indicator** is a visual component drawn on top of the frame in a project (in the composition Velitask calls a *Mixel*). The indicator reads source data — speed, distance, elevation, coordinates, time — and renders it the way you programmed it: a speedometer, text, a chart, a map. The user adds the indicator to the canvas, adjusts its properties, and sees the result right in the preview.
+
+A single plugin can contain several indicators. The minimal working plugin is one plugin class (the entry point) plus one indicator class.
+
+## Where things live
+
+| What | Where | Why you need it |
+|---|---|---|
+| **Velitask SDK** | [github.com/velitask/velitask-sdk](https://github.com/velitask/velitask-sdk), binaries on [JitPack](https://jitpack.io/#velitask/velitask-sdk) | The set of contracts (interfaces) your plugin compiles against. Added as a dependency, **not** bundled inside the plugin. |
+| **plugin-example** | [github.com/velitask/plugin-example](https://github.com/velitask/plugin-example) | A minimal working plugin. The recommended starting point — fork it and reshape it for yourself. |
+| **plugin-official** | [github.com/velitask/plugin-official](https://github.com/velitask/plugin-official) | The production plugin shipped with Velitask (speedometer, distance, slope chart, map, etc.). The canonical reference for non-trivial indicators. |
+| **JavaDoc** | `https://javadoc.jitpack.io/com/github/velitask/velitask-sdk/<version>/javadoc/` | The exact contract of every SDK class and method. In the IDE — hover or `Ctrl+Q` on any SDK class. |
+| **Velitask Desktop** | [velitask.com](https://velitask.com) | The application your indicator will run in. Must be installed. |
+
+## What we'll build
+
+In this course you will:
+
+1. install the tools and grab the reference project — [Prerequisites](EN-02-prerequisites);
+2. connect the SDK and build a JAR — [Build and connect the SDK](EN-03-build-and-connect);
+3. install the plugin into Velitask and put the indicator on the canvas — [Install and run](EN-04-install-and-run);
+4. set up hot reload so edits are picked up without a restart — [Development loop](EN-05-dev-loop);
+5. learn where to find API details when you want more — [Next steps](EN-06-next-steps).
+
+By the end you'll have your own indicator on the canvas and a working loop where a code change is almost immediately visible in the app.
+
+> Next: [Prerequisites](EN-02-prerequisites).
