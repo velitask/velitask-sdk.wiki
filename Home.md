@@ -1,19 +1,12 @@
-# Velitask SDK — документация для разработчиков
+[Русский](RU-Home)
 
-Документация по разработке плагинов для [Velitask](https://velitask.com) — инструмента синхронизации видео и телеметрии.
+# Velitask SDK — Developer Documentation
 
-Этот раздел — общая инструкция: как с нуля собрать свой плагин и увидеть собственный индикатор на канвасе Velitask. Подробный справочник по API — в JavaDoc и в документации эталонных плагинов (ссылки в конце курса).
+Documentation for developing plugins for [Velitask](https://velitask.com) — the video & telemetry synchronization tool.
 
-## Документация (RU)
+This section is a general guide: how to build your own plugin from scratch and get your own indicator onto the Velitask canvas. The detailed API reference lives in JavaDoc and in the reference-plugin documentation (links at the end of the course).
 
-1. [Введение](RU-01-introduction) — что такое плагин и индикатор, где что лежит, что мы соберём.
-2. [Что понадобится](RU-02-prerequisites) — JDK, Gradle, IDE, Velitask Desktop, эталонный проект.
-3. [Сборка и подключение SDK](RU-03-build-and-connect) — JitPack, `compileOnly`, манифест, сборка JAR.
-4. [Установка и запуск](RU-04-install-and-run) — папки плагинов, панель «Индикаторы», вывод индикатора на канвас.
-5. [Цикл разработки](RU-05-dev-loop) — горячая перезагрузка через Dev API.
-6. [Что дальше](RU-06-next-steps) — где брать детали API и примеры.
-
-## Documentation (EN)
+## Documentation
 
 1. [Introduction](EN-01-introduction) — what a plugin and an indicator are, where things live, what we'll build.
 2. [Prerequisites](EN-02-prerequisites) — JDK, Gradle, IDE, Velitask Desktop, the reference project.
@@ -22,9 +15,9 @@
 5. [Development loop](EN-05-dev-loop) — hot reload via the Dev API.
 6. [Next steps](EN-06-next-steps) — where to find API details and examples.
 
-## Справочные ссылки
+## Reference
 
-- [velitask-sdk на GitHub](https://github.com/velitask/velitask-sdk) — публичный SDK.
-- [plugin-example](https://github.com/velitask/plugin-example) — минимальный эталонный плагин для форка.
-- [plugin-official](https://github.com/velitask/plugin-official) — production-плагин, поставляемый с Velitask Desktop.
+- [velitask-sdk on GitHub](https://github.com/velitask/velitask-sdk) — the public SDK.
+- [plugin-example](https://github.com/velitask/plugin-example) — a minimal reference plugin to fork.
+- [plugin-official](https://github.com/velitask/plugin-official) — the production plugin shipped with Velitask Desktop.
 - [Releases](https://github.com/velitask/velitask-sdk/releases) · [Issues](https://github.com/velitask/velitask-sdk/issues)
