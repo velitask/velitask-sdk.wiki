@@ -25,13 +25,16 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.velitask:velitask-sdk:1.0.+'
+    compileOnly 'com.github.velitask:velitask-sdk:1.1.+'
+    compileOnly 'org.json:json:20250107'
 }
 ```
 
-Ключевой момент — **`compileOnly`**. SDK нужен только для компиляции: в момент работы плагина его предоставляет само приложение Velitask. Если упаковать SDK внутрь JAR-плагина (`implementation` вместо `compileOnly`), классы задвоятся и плагин не загрузится. Поэтому SDK — всегда `compileOnly`.
+SDK содержит всё, что есть только у Velitask (контракты плагина и внутренние библиотеки приложения). Сторонние библиотеки, которые встречаются в API SDK, подключаются обычной зависимостью из Maven Central: это `org.json` — классом `JSONObject` пользуются методы сохранения настроек (`toJSON`, `fromJSON`). Версию берите ту же, что указана выше, — её использует приложение.
 
-`1.0.+` берёт последнюю версию ветки `1.0`. Для воспроизводимой сборки замените на конкретную версию из [Releases](https://github.com/velitask/velitask-sdk/releases).
+Ключевой момент — **`compileOnly`**. SDK нужен только для компиляции: в момент работы плагина его предоставляет само приложение Velitask. Если упаковать SDK внутрь JAR-плагина (`implementation` вместо `compileOnly`), классы задвоятся и плагин не загрузится. Поэтому SDK и `org.json` — всегда `compileOnly`: в работе плагина их даёт приложение.
+
+`1.1.+` берёт последнюю версию ветки `1.1`. Для воспроизводимой сборки замените на конкретную версию из [Releases](https://github.com/velitask/velitask-sdk/releases).
 
 ## Манифест JAR
 
@@ -43,19 +46,28 @@ jar {
 
     manifest {
         attributes(
-            'Velitask-Plugin-Class': 'com.example.myplugin.MyPlagin',
-            'Velitask-Plugin-Localization': 'strings/strings'
+            'Velitask-Plugin-Class': 'com.example.myplugin.MyPlagin'
         )
     }
 }
 ```
 
-| Атрибут | Назначение |
-|---|---|
-| `Velitask-Plugin-Class` | **Обязательный.** Полное имя класса — точки входа плагина. Этот класс должен реализовывать интерфейс `IPlagin`. Именно его Velitask создаёт при загрузке. |
-| `Velitask-Plugin-Localization` | Необязательный. Базовый путь к файлам локализации внутри JAR (например `strings/strings` → `strings/strings.properties`, `strings/strings_ru.properties`). |
+`Velitask-Plugin-Class` — единственный атрибут, который читает Velitask: полное имя класса — точки входа плагина. Этот класс должен реализовывать интерфейс `IPlagin`; именно его Velitask создаёт при загрузке.
 
 Точка входа и сам индикатор — это код вашего плагина; в [plugin-example](https://github.com/velitask/plugin-example) они уже написаны, а их устройство разбирается в документации этого проекта (см. [Что дальше](RU-06-next-steps)). На текущем шаге достаточно знать: класс из `Velitask-Plugin-Class` реализует `IPlagin` и возвращает список индикаторов.
+
+## Локализация строк
+
+Тексты плагина (названия индикаторов и настроек) хранятся в файлах свойств в папке `src/main/resources/localization/`:
+
+```text
+src/main/resources/localization/strings.properties      ← по умолчанию (английский)
+src/main/resources/localization/strings_ru.properties   ← русский
+```
+
+Файлы — в кодировке UTF-8. В коде индикатора строка берётся по ключу: `localized("MyPlugin.Indicator.clock.title")`. Регистрировать файлы не нужно: при загрузке плагина Velitask сам находит в JAR все файлы `localization/*.properties`, а язык выбирает по суффиксу имени (`_ru`, `_de`, …).
+
+Ключи общие для всего приложения, поэтому начинайте их с уникального префикса своего плагина (в `plugin-example` — `PluginExample.`). Если ключа нет, пользователь увидит сам ключ.
 
 ## Сборка JAR
 

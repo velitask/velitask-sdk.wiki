@@ -12,7 +12,7 @@ Once the indicator is on the canvas, the main pain is the "rebuild → restart V
 
 The reload endpoint (the settings window shows it too):
 
-```
+```text
 GET http://127.0.0.1:19809/api/plugins/v1/plugin/reload/{uid}
 ```
 
@@ -20,7 +20,7 @@ GET http://127.0.0.1:19809/api/plugins/v1/plugin/reload/{uid}
 
 ## 2. A Gradle task to rebuild and reload
 
-Add a task to `build.gradle` that builds the JAR, places it in the plugins folder, and triggers a reload:
+Add a task to `build.gradle` that builds the JAR, places it in the plugins folder, and triggers a reload (put your plugin's identifier into `uid`):
 
 ```gradle
 tasks.register('installAndReload') {
@@ -39,7 +39,7 @@ tasks.register('installAndReload') {
         logger.lifecycle("[installAndReload] installed: ${dstJar}")
 
         def port = (project.findProperty('devApiPort') ?: '19809') as int
-        def uid  = 'com.example.myplugin'   // ← your plugin's uid (matches getUID())
+        def uid  = 'com.example.myplugin'   // your plugin uid (same as getUID())
         def url  = new URL("http://127.0.0.1:${port}/api/plugins/v1/plugin/reload/${uid}")
 
         try {

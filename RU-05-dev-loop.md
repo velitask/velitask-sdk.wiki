@@ -12,7 +12,7 @@
 
 Эндпоинт перезагрузки (его подсказывает само окно настроек):
 
-```
+```text
 GET http://127.0.0.1:19809/api/plugins/v1/plugin/reload/{uid}
 ```
 
@@ -20,7 +20,7 @@ GET http://127.0.0.1:19809/api/plugins/v1/plugin/reload/{uid}
 
 ## 2. Задача Gradle для пересборки и перезагрузки
 
-Добавьте в `build.gradle` задачу, которая собирает JAR, кладёт его в папку плагинов и дёргает reload:
+Добавьте в `build.gradle` задачу, которая собирает JAR, кладёт его в папку плагинов и дёргает reload (в `uid` подставьте идентификатор своего плагина):
 
 ```gradle
 tasks.register('installAndReload') {
@@ -39,7 +39,7 @@ tasks.register('installAndReload') {
         logger.lifecycle("[installAndReload] installed: ${dstJar}")
 
         def port = (project.findProperty('devApiPort') ?: '19809') as int
-        def uid  = 'com.example.myplugin'   // ← uid вашего плагина (совпадает с getUID())
+        def uid  = 'com.example.myplugin'   // your plugin uid (same as getUID())
         def url  = new URL("http://127.0.0.1:${port}/api/plugins/v1/plugin/reload/${uid}")
 
         try {
@@ -49,7 +49,7 @@ tasks.register('installAndReload') {
             conn.readTimeout = 65000
             logger.lifecycle("[installAndReload] ${url} → ${conn.responseCode}")
         } catch (Throwable ex) {
-            logger.warn("[installAndReload] reload skipped: ${ex.message} (Velitask не запущен или Dev API выключен?)")
+            logger.warn("[installAndReload] reload skipped: ${ex.message} (is Velitask running? Dev API enabled?)")
         }
     }
 }

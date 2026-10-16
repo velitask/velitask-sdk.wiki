@@ -25,13 +25,16 @@ repositories {
 }
 
 dependencies {
-    compileOnly 'com.github.velitask:velitask-sdk:1.0.+'
+    compileOnly 'com.github.velitask:velitask-sdk:1.1.+'
+    compileOnly 'org.json:json:20250107'
 }
 ```
 
-The key point is **`compileOnly`**. The SDK is needed only for compilation: at runtime it is provided by the Velitask application itself. If you bundle the SDK inside the plugin JAR (`implementation` instead of `compileOnly`), the classes get duplicated and the plugin won't load. So the SDK is always `compileOnly`.
+The SDK contains everything that only Velitask has (the plugin contracts and the application's internal libraries). Third-party libraries that appear in the SDK API are added as a regular dependency from Maven Central: this is `org.json` — its `JSONObject` class is used by the settings save methods (`toJSON`, `fromJSON`). Use the version given above — the application uses it.
 
-`1.0.+` takes the latest version of the `1.0` branch. For a reproducible build, replace it with a specific version from [Releases](https://github.com/velitask/velitask-sdk/releases).
+The key point is **`compileOnly`**. The SDK is needed only for compilation: at runtime it is provided by the Velitask application itself. If you bundle the SDK inside the plugin JAR (`implementation` instead of `compileOnly`), the classes get duplicated and the plugin won't load. So the SDK and `org.json` are always `compileOnly`: at runtime the application provides them.
+
+`1.1.+` takes the latest version of the `1.1` branch. For a reproducible build, replace it with a specific version from [Releases](https://github.com/velitask/velitask-sdk/releases).
 
 ## The JAR manifest
 
@@ -43,19 +46,28 @@ jar {
 
     manifest {
         attributes(
-            'Velitask-Plugin-Class': 'com.example.myplugin.MyPlagin',
-            'Velitask-Plugin-Localization': 'strings/strings'
+            'Velitask-Plugin-Class': 'com.example.myplugin.MyPlagin'
         )
     }
 }
 ```
 
-| Attribute | Purpose |
-|---|---|
-| `Velitask-Plugin-Class` | **Required.** The fully qualified name of the plugin's entry-point class. This class must implement the `IPlagin` interface. Velitask instantiates exactly this class on load. |
-| `Velitask-Plugin-Localization` | Optional. The base path to localization files inside the JAR (e.g. `strings/strings` → `strings/strings.properties`, `strings/strings_ru.properties`). |
+`Velitask-Plugin-Class` is the only attribute Velitask reads: the fully qualified name of the plugin's entry-point class. This class must implement the `IPlagin` interface; Velitask instantiates exactly this class on load.
 
 The entry point and the indicator itself are your plugin's code; in [plugin-example](https://github.com/velitask/plugin-example) they're already written, and how they work is covered in that project's documentation (see [Next steps](EN-06-next-steps)). At this step it's enough to know: the class from `Velitask-Plugin-Class` implements `IPlagin` and returns a list of indicators.
+
+## Localizing strings
+
+The plugin's texts (indicator and setting names) are stored in properties files in the `src/main/resources/localization/` folder:
+
+```text
+src/main/resources/localization/strings.properties      ← default (English)
+src/main/resources/localization/strings_ru.properties   ← Russian
+```
+
+The files are UTF-8 encoded. In the indicator code a string is taken by key: `localized("MyPlugin.Indicator.clock.title")`. There is no need to register the files: when loading the plugin, Velitask itself finds all `localization/*.properties` files in the JAR and picks the language by the file name suffix (`_ru`, `_de`, …).
+
+The keys are shared by the whole application, so start them with a unique prefix of your plugin (`plugin-example` uses `PluginExample.`). If a key is missing, the user sees the key itself.
 
 ## Building the JAR
 
