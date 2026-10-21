@@ -21,7 +21,7 @@ Velitask is deliberately open — to give developers maximum freedom. All projec
 
 ## Plugin and indicator
 
-A **plugin** is a JAR file that adds one or more indicators to Velitask Telemetry Video Editor (TVE). Velitask finds plugins in configured folders, loads them at startup, and can reload them on the fly during development.
+A **plugin** is a JAR file that adds one or more indicators to Velitask Telemitri. Velitask finds plugins in configured folders, loads them at startup, and can reload them on the fly during development.
 
 An **indicator** is a visual component drawn on top of the frame in a project (in the composition Velitask calls a *Mixel*). The indicator reads source data — speed, distance, elevation, coordinates, time — and renders it the way you programmed it: a speedometer, text, a chart, a map. The user adds the indicator to the canvas, adjusts its properties, and sees the result right in the preview.
 
@@ -35,7 +35,7 @@ A single plugin can contain several indicators. The minimal working plugin is on
 | **plugin-example** | [github.com/velitask/plugin-example](https://github.com/velitask/plugin-example) | A minimal working plugin. The recommended starting point — fork it and reshape it for yourself. |
 | **plugin-official** | [github.com/velitask/plugin-official](https://github.com/velitask/plugin-official) | The production plugin shipped with Velitask (speedometer, distance, slope chart, map, etc.). The canonical reference for non-trivial indicators. |
 | **JavaDoc** | `https://javadoc.jitpack.io/com/github/velitask/velitask-sdk/<version>/javadoc/` | The exact contract of every SDK class and method. In the IDE — hover or `Ctrl+Q` on any SDK class. |
-| **TVE** | [velitask.com](https://velitask.com) | The application your indicator will run in (Velitask Telemetry Video Editor). Must be installed. |
+| **Telemitri** | [velitask.com](https://velitask.com) | The application your indicator will run in (Velitask Telemitri). Must be installed. |
 
 ## What we'll build
 

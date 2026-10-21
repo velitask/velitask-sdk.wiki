@@ -14,9 +14,9 @@ Velitask загружает плагины из заданных папок. Е�
 
 | ОС | Папка |
 |---|---|
-| Windows | `%USERPROFILE%\.velitask\plugins\` |
-| macOS | `~/.velitask/plugins/` |
-| Linux | `~/.velitask/plugins/` |
+| Windows | `%USERPROFILE%\.velitask\telemitri\plugins\` |
+| macOS | `~/.velitask/telemitri/plugins/` |
+| Linux | `~/.velitask/telemitri/plugins/` |
 
 ### Вариант B — указать папку сборки (удобно при разработке)
 

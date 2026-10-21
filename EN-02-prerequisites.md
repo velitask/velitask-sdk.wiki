@@ -11,7 +11,7 @@ Before building a plugin, set up your environment and grab the reference project
 | **JDK** | 21 or newer | Plugins compile against Java 21. Any OpenJDK build works (Temurin, Liberica, Zulu, etc.). |
 | **Gradle** | 8+ | The build system. Install it on your machine — see [Installing Gradle](#installing-gradle) below. |
 | **IDE** | — | Optional but convenient. Visual Studio Code or NetBeans with Gradle and Java 21 support will do. |
-| **Velitask Telemetry Video Editor (TVE)** | current | The application the plugin will run in. Download and install it from [velitask.com](https://velitask.com). |
+| **Velitask Telemitri** | current | The application the plugin will run in. Download and install it from [velitask.com](https://velitask.com). |
 
 Check that Java is visible in the console:
 

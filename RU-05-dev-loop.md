@@ -30,7 +30,7 @@ tasks.register('installAndReload') {
 
     doLast {
         def home = System.getProperty('user.home')
-        def pluginsDir = file("${home}/.velitask/plugins")
+        def pluginsDir = file("${home}/.velitask/telemitri/plugins")
         pluginsDir.mkdirs()
 
         def srcJar = jar.archiveFile.get().asFile

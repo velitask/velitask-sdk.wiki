@@ -14,9 +14,9 @@ Copy the JAR into the user plugins folder:
 
 | OS | Folder |
 |---|---|
-| Windows | `%USERPROFILE%\.velitask\plugins\` |
-| macOS | `~/.velitask/plugins/` |
-| Linux | `~/.velitask/plugins/` |
+| Windows | `%USERPROFILE%\.velitask\telemitri\plugins\` |
+| macOS | `~/.velitask/telemitri/plugins/` |
+| Linux | `~/.velitask/telemitri/plugins/` |
 
 ### Option B — point to the build folder (handy during development)
 
