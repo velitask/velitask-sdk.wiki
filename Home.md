@@ -12,7 +12,7 @@ This section is a general guide: how to build your own plugin from scratch and g
 2. [Prerequisites](EN-02-prerequisites) — JDK, Gradle, IDE, Telemitri, the reference project.
 3. [Build and connect the SDK](EN-03-build-and-connect) — JitPack, `compileOnly`, the manifest, building the JAR.
 4. [Install and run](EN-04-install-and-run) — plugin folders, the Indicators panel, putting the indicator on the canvas.
-5. [Development loop](EN-05-dev-loop) — hot reload via the Dev API.
+5. [Development loop](EN-05-dev-loop) — build, install, and restart the application with one command via the Dev API.
 6. [Next steps](EN-06-next-steps) — where to find API details and examples.
 
 ## Moving between versions
@@ -23,5 +23,5 @@ This section is a general guide: how to build your own plugin from scratch and g
 
 - [velitask-sdk on GitHub](https://github.com/velitask/velitask-sdk) — the public SDK.
 - [plugin-example](https://github.com/velitask/plugin-example) — a minimal reference plugin to fork.
-- [plugin-official](https://github.com/velitask/plugin-official) — the production plugin shipped with Telemitri.
+- [plugin-official](https://github.com/velitask/plugin-official) — the official plugin shipped with Telemitri.
 - [Releases](https://github.com/velitask/velitask-sdk/releases) · [Issues](https://github.com/velitask/velitask-sdk/issues)

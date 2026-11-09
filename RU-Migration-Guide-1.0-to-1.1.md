@@ -86,7 +86,7 @@ DistanceSensorAtom atom = ctx.distance.queryAtom();
 DistanceSensorAtom last = ctx.distance.queryLast();
 ```
 
-Контекст датчика (`SensorProperty.SensorContext`, бывший `SensorAtomContext`) сам переводит время кадра во время датчика, а в превью ограничивает его диапазоном датчика. У `GeoSensorProperty` методы `approximateZoom(int)` и `queryLandBounds()` тоже перенесены в контекст — `GeoSensorContext`.
+Контекст датчика (`SensorProperty.SensorContext`, бывший `SensorAtomContext`) сам переводит время кадра во время датчика, а когда кадр рисуется без ожидания данных (`frame.player.isPreview`: плеер редактора и превью источников), ограничивает его диапазоном датчика. У `GeoSensorProperty` методы `approximateZoom(int)` и `queryLandBounds()` тоже перенесены в контекст — `GeoSensorContext`.
 
 ## 4. SVG-свойства
 
@@ -130,7 +130,7 @@ bgSvg = mBgSvg.createContext(frame);
 - `create.sql` — полный слепок схемы текущей версии; новая база создаётся только им;
 - каждое изменение схемы — одним коммитом: правка `create.sql`, новый `upgrade-N.sql` (переход с `N-1` на `N`) и повышение `getDbVersion()`; выпущенный `upgrade-N.sql` не правится;
 - если обновить базу плагина не удалось, плагин отключается от проекта, а в журнал приложения пишется запись;
-- внутри колбэка `execute`/`transaction` работайте только с переданным `Connection`; идентификатор после `INSERT` получайте через `getGeneratedKeys()`.
+- если плагин работает с базой через `org.abricos.core.db.DbProvider`: внутри колбэка `execute`/`transaction` пользуйтесь только переданным `Connection`, идентификатор после `INSERT` получайте через `getGeneratedKeys()`.
 
 ## 8. Проверка
 

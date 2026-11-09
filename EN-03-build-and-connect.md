@@ -14,9 +14,8 @@ plugins {
 }
 
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(21)
-    }
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
 }
 
 repositories {
@@ -30,7 +29,7 @@ dependencies {
 }
 ```
 
-The SDK contains everything that only Velitask has (the plugin contracts and the application's internal libraries). Third-party libraries that appear in the SDK API are added as a regular dependency from Maven Central: this is `org.json` — its `JSONObject` class is used by the settings save methods (`toJSON`, `fromJSON`). Use the version given above — the application uses it.
+The SDK contains everything that only Velitask has: the plugin contracts and the Velitask libraries whose types appear in its API. Third-party libraries that appear in the SDK API are added as a regular dependency from Maven Central: this is `org.json` — its `JSONObject` class is used by the settings save methods (`toJSON`, `fromJSON`). Use the version given above — the application uses it.
 
 The key point is **`compileOnly`**. The SDK is needed only for compilation: at runtime it is provided by the Velitask application itself. If you bundle the SDK inside the plugin JAR (`implementation` instead of `compileOnly`), the classes get duplicated and the plugin won't load. So the SDK and `org.json` are always `compileOnly`: at runtime the application provides them.
 
@@ -52,7 +51,7 @@ jar {
 }
 ```
 
-`Velitask-Plugin-Class` is the only attribute Velitask reads: the fully qualified name of the plugin's entry-point class. This class must implement the `IPlagin` interface; Velitask instantiates exactly this class on load.
+`Velitask-Plugin-Class` is the only attribute Velitask reads: the fully qualified name of the plugin's entry-point class. This class must implement the `IPlagin` interface and have a public no-argument constructor: Velitask creates the plugin through it on load.
 
 The entry point and the indicator itself are your plugin's code; in [plugin-example](https://github.com/velitask/plugin-example) they're already written, and how they work is covered in that project's documentation (see [Next steps](EN-06-next-steps)). At this step it's enough to know: the class from `Velitask-Plugin-Class` implements `IPlagin` and returns a list of indicators.
 

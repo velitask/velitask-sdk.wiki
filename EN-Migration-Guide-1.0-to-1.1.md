@@ -86,7 +86,7 @@ DistanceSensorAtom atom = ctx.distance.queryAtom();
 DistanceSensorAtom last = ctx.distance.queryLast();
 ```
 
-The sensor context (`SensorProperty.SensorContext`, formerly `SensorAtomContext`) converts the frame time to the sensor time itself and, in preview, clamps it to the sensor range. For `GeoSensorProperty`, the `approximateZoom(int)` and `queryLandBounds()` methods have also moved to the context — `GeoSensorContext`.
+The sensor context (`SensorProperty.SensorContext`, formerly `SensorAtomContext`) converts the frame time to the sensor time itself and, when the frame is drawn without waiting for data (`frame.player.isPreview`: the editor player and source previews), clamps it to the sensor range. For `GeoSensorProperty`, the `approximateZoom(int)` and `queryLandBounds()` methods have also moved to the context — `GeoSensorContext`.
 
 ## 4. SVG properties
 
@@ -130,7 +130,7 @@ If the plugin keeps its own tables (`getDbVersion() > 0`):
 - `create.sql` is the full schema snapshot of the current version; a new database is created by it alone;
 - every schema change is made in one commit: update `create.sql`, add `upgrade-N.sql` (migration from `N-1` to `N`) and bump `getDbVersion()`; a released `upgrade-N.sql` is never edited;
 - if the plugin database cannot be upgraded, the plugin is detached from the project and an entry is written to the application log;
-- inside an `execute`/`transaction` callback use only the `Connection` passed in; get the id after `INSERT` via `getGeneratedKeys()`.
+- if the plugin works with the database through `org.abricos.core.db.DbProvider`: inside an `execute`/`transaction` callback use only the `Connection` passed in, and get the id after `INSERT` via `getGeneratedKeys()`.
 
 ## 8. Verification
 
