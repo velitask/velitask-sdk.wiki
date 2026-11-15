@@ -2,11 +2,11 @@
 
 # Install and run
 
-The JAR is built — now hand it to Velitask and put the indicator on the canvas.
+The JAR is built — now hand it to Velitask Telemitri and put the indicator on the canvas.
 
 ## 1. Where to put the plugin
 
-Velitask loads plugins from configured folders. There are two ways.
+Telemitri loads plugins from configured folders. There are two ways.
 
 ### Option A — the standard plugins folder
 
@@ -20,7 +20,7 @@ Copy the JAR into the user plugins folder. The application connects it on first 
 
 ### Option B — point to the build folder (handy during development)
 
-To avoid copying the JAR after every build, point Velitask at the `build/libs` folder itself:
+To avoid copying the JAR after every build, point Telemitri at the `build/libs` folder itself:
 
 1. Open **Tools → Settings...**.
 2. Select the **Plugins** category.
@@ -30,7 +30,7 @@ Here you can also reorder the folder list (**Up** / **Down**) and remove folders
 
 ### Restarting the application
 
-Plugins are loaded once — when the application starts. Velitask watches the plugin folders in the background and notices a new, changed, or removed JAR, but applies the changes only after a restart:
+Plugins are loaded once — when the application starts. Telemitri watches the plugin folders in the background and notices a new, changed, or removed JAR, but applies the changes only after a restart:
 
 - a **Plugins changed** notification appears with a **Restart** button;
 - in the **Tools → Plugins...** window such a plugin is marked "new — after restart", "changed — after restart", or "removed — after restart", with a **Restart application** button next to it.

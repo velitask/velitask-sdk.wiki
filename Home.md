@@ -4,7 +4,7 @@
 
 Documentation for developing plugins for [Velitask Telemitri](https://velitask.com) — a telemetry video editor that synchronizes video and telemetry.
 
-This section is a general guide: how to build your own plugin from scratch and get your own indicator onto the Velitask canvas. The detailed API reference lives in JavaDoc and in the reference-plugin documentation (links at the end of the course).
+This section is a general guide: how to build your own plugin from scratch and get your own indicator onto the Telemitri canvas. The detailed API reference lives in JavaDoc and in the reference-plugin documentation (links at the end of the course).
 
 ## Documentation
 

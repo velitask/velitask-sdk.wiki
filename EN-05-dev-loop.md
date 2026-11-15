@@ -2,7 +2,7 @@
 
 # Development loop
 
-Once the indicator is on the canvas, the main pain is the "rebuild → copy the JAR → restart Velitask" cycle. Plugins are loaded only when the application starts, so a restart can't be avoided, but you can hand it over to the build. This is what the **Dev API** is for — a local HTTP address; on a request to it, the running application restarts and loads the fresh JAR.
+Once the indicator is on the canvas, the main pain is the "rebuild → copy the JAR → restart Velitask Telemitri" cycle. Plugins are loaded only when the application starts, so a restart can't be avoided, but you can hand it over to the build. This is what the **Dev API** is for — a local HTTP address; on a request to it, the running application restarts and loads the fresh JAR.
 
 ## 1. Enable the Dev API (once)
 
@@ -25,7 +25,7 @@ Add a task to `build.gradle` that builds the JAR, places it in the plugins folde
 ```gradle
 tasks.register('installAndReload') {
     group = 'velitask'
-    description = 'Build jar, install it, and restart a running Velitask'
+    description = 'Build jar, install it, and restart a running Telemitri'
     dependsOn 'jar'
 
     doLast {
@@ -49,7 +49,7 @@ tasks.register('installAndReload') {
             conn.readTimeout = 65000
             logger.lifecycle("[installAndReload] ${url} → ${conn.responseCode}")
         } catch (Throwable ex) {
-            logger.warn("[installAndReload] restart skipped: ${ex.message} (is Velitask running? Dev API enabled?)")
+            logger.warn("[installAndReload] restart skipped: ${ex.message} (is Telemitri running? Dev API enabled?)")
         }
     }
 }
@@ -63,12 +63,12 @@ If you have added your project's `build/libs` folder in the settings (see [Insta
 
 ## 3. The daily loop
 
-1. Velitask is running, your indicator is on the canvas.
+1. Telemitri is running, your indicator is on the canvas.
 2. You edit the code in the IDE.
 3. You hit **Build** (or `gradle build` in the console).
-4. Velitask restarts and loads the new version of the plugin.
+4. Telemitri restarts and loads the new version of the plugin.
 
-If Velitask isn't running or the Dev API is off, the task simply places the JAR and the request is skipped; the build won't fail. The new version is picked up the next time the application starts.
+If Telemitri isn't running or the Dev API is off, the task simply places the JAR and the request is skipped; the build won't fail. The new version is picked up the next time the application starts.
 
 A restart closes the application the same way as a regular exit. If the application can't restart by itself, it tells you so — then close it and open it again manually.
 
