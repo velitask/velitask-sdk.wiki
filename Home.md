@@ -14,6 +14,7 @@ This section is a general guide: how to build your own plugin from scratch and g
 4. [Install and run](EN-04-install-and-run) — plugin folders, the Indicators panel, putting the indicator on the canvas.
 5. [Development loop](EN-05-dev-loop) — build, install, and restart the application with one command via the Dev API.
 6. [Next steps](EN-06-next-steps) — where to find API details and examples.
+7. [Sensor quantity keys](EN-07-sensor-keys) — which keys a .tmg file and the API accept, how to compose the key of a new sensor.
 
 ## Moving between versions
 
